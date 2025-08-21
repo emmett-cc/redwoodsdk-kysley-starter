@@ -1,0 +1,158 @@
+# This Project
+
+This project is a RedwoodSDK (rwsdk) project. Not to be confused with RedwoodJS, by the same people. 
+
+Follow the current project's coding conventions.
+
+Do minimum viable additions and changes.
+
+
+## Project Structure
+
+```
+/public       # static
+  /css
+    document.css # root document
+    {layoutName}.css # layout enhancements
+/src    # @/ path alias
+  /app  # React components and pages
+    /actions  # Application actions
+    /layouts  # Page Layouts
+    /components # UI related components w/additional css beyond document and layout
+    /pages    # Page components
+    /shared   # Shared components and utilities
+  /session    # Session management
+  client.tsx  # Client-side entry point
+  db.ts       # Database setup and configuration
+  worker.tsx  # RedwoodSDK entry point (Cloudflare Workers)
+/types        # TypeScript Types and Interfaces
+  database.ts  # Current Kysely (kept as-is; do not rename, will manually refactor to kyselyDb.ts)
+/              # Project config files
+```
+
+## General Guidelines
+
+1. **File Extensions**
+  - Use `.tsx` for React components
+  - Use `.ts` for TypeScript files without JSX
+  - Use `.d.ts` for type declaration files
+
+2. **Indentation**
+  - Always use 2 spaces for indentation
+
+3. **Doubts**
+  - If uncertain, escalate instead of guessing. Better to clarify than assume (which makes an ASS out of U and ME)
+
+## Naming Standards
+
+### Files and Directories
+- **React Components**: PascalCase (e.g., `Document.tsx`, `Home.tsx`, `UserProfile.tsx`)
+- **Utility/Service Files**: camelCase (e.g., `auth.ts`, `db.ts`, `apiClient.ts`)
+- **Type Declaration Files**: camelCase with `.d.ts` extension (e.g., `rw.d.ts`, `vite.d.ts`)
+- **Directory Names**: camelCase for most directories; follow established conventions for special directories (e.g., `src`, `lib`, `pages`, `shared`)
+
+### Components
+- **Component Names**: PascalCase, descriptive of their purpose (e.g., `LoginForm`, `UserProfile`, `FeatureGrid`)
+- **Component Files**: Should match the name of the primary component they export (e.g., `Button.tsx` exports `Button`)
+- **Sub-components**: PascalCase, can be prefixed with parent component name for clarity (e.g., `ProfileHeader`, `ProfileContent` within `Profile.tsx`)
+
+### Functions
+- **Regular Functions**: camelCase, verb-first for actions (e.g., `createUser`, `validateForm`, `fetchData`)
+- **Component Functions**: PascalCase for React components (e.g., `WelcomeCard`, `LoginPrompt`)
+- **Handler Functions**: camelCase, prefixed with `handle` (e.g., `handleSubmit`, `handleClick`, `handleChange`)
+- **Utility Functions**: camelCase, descriptive of action (e.g., `formatDate`, `calculateTotal`)
+- **Factory/Creator Functions**: camelCase, prefixed with `create` (e.g., `createAuth`, `createRouter`)
+
+### Variables and Constants
+- **Variables**: camelCase (e.g., `userData`, `isLoading`, `formValues`)
+- **Boolean Variables**: camelCase, prefixed with `is`, `has`, `should`, etc. (e.g., `isAuthenticated`, `hasPermission`)
+- **Constants**: camelCase for simple values, UPPER_SNAKE_CASE for truly immutable values (e.g., `API_ENDPOINT`, `MAX_RETRIES`)
+- **Environment Variables**: UPPER_SNAKE_CASE (e.g., `BETTER_AUTH_URL`, `OAUTH_GITHUB_CLIENT_ID`)
+
+### Types and Interfaces
+- **Types**: PascalCase, descriptive nouns (e.g., `User`, `RequestInfo`, `ApiResponse`)
+- **Interfaces**: PascalCase, can be prefixed with `I` (e.g., `IUser`, `IApiResponse`) but not required
+- **Type Aliases**: PascalCase (e.g., `AppContext`, `UserRole`)
+- **Generics**: Single uppercase letter (e.g., `T`, `U`, `V`) or PascalCase with descriptive name (e.g., `TData`, `TResponse`)
+- **Enums**: PascalCase for enum name, PascalCase for enum values (e.g., `enum Role { Admin, User, Guest }`)
+
+### Database and Model Names
+- **Model Names**: PascalCase, singular (e.g., `User`, `Post`, `Comment`)
+- **Table Names**: snake_case, plural (when defined explicitly)
+- **Column/Field Names**: camelCase in code, snake_case in database schema
+
+### Special Naming Patterns
+- **Context Objects**: camelCase, suffix with `Context` (e.g., `authContext`, `themeContext`)
+- **Hooks**: camelCase, prefix with `use` (e.g., `useState`, `useAuth`, `useForm`)
+- **Higher Order Components**: PascalCase, prefix with `with` (e.g., `withAuth`, `withTheme`)
+- **Event Handlers**: camelCase, prefix with `on` when passed as props (e.g., `onClick`, `onSubmit`)
+
+## CSS and Styling
+- **Tailwind CSS Usage**: Use utility classes directly in JSX/TSX; limit inline styles to dynamic cases.  
+- **Class Names**: Use kebab-case for custom classes (e.g., `btn-primary`); follow Tailwind conventions (e.g., `bg-blue-500`).  
+- **CSS Variables**: Define in kebab-case (e.g., `--primary-color`); manage via `tailwind.config.js`.  
+- **Utility Classes**: Prefer Tailwind utilities; name custom utilities consistently (e.g., `flex`).  
+- **Responsive Design**: Use Tailwind’s responsive prefixes (e.g., `sm:`); test across devices.  
+- **Style Organization**: Group custom CSS by feature; centralize Tailwind config.  
+- **Consistency and Maintainability**: Review styles regularly. We follow tailwind v4 OKLCH colors and P3 Gamut but as hexadecimal values.
+- **Critical CSS for FOUC Prevention**: To prevent Flash of Unstyled Content (FOUC) we emulate the tailwind css as the tailwind package causes FOUC problems with rwsdk.
+  1. Critical CSS needs to be only embedded in a single non 'dangerouslySetInnerHTML' <style> in `Document.tsx`. This ensures styles are applied immediately upon page load.
+  2. Use tailwind class names and conventions for every used and dependent: layout, spacing, typography, colors, borders, interactive variables. 
+  3. Keep the inlined CSS minimal and consider extracting non-critical styles to maintain performance. 
+- **Managing CSS**: It is critical that you evaluate each class name in a `${pageName}.tsx` and make sure there is corresponding styling defined and maintained in `Document.tsx`.
+- **Preserve dark-mode overrides**: inside `@media (prefers-color-scheme: dark)`  
+
+## Import Standards
+
+### Import Order
+- External dependencies first
+- Internal application imports second
+- Relative path imports last
+- Add blank line between import groups
+
+### Path Aliases
+- Use `@/` alias for imports from src directory
+- Example: `import { db } from "@/db";`
+
+## TypeScript Standards
+
+### Type Annotations
+- Always specify types for function parameters
+- Use explicit return types for functions
+- Example: `export function Home({ ctx }: RequestInfo) {`
+
+### Type Safety
+- Avoid `any` types where possible
+- Use type assertions sparingly and only when necessary
+- Document any type bypassing with comments (see commenting standards)
+
+### Functions over Classes
+- Use functions over classes
+- Use arrow functions over classes
+- Use named exports for functions
+
+## RedwoodSDK Component Standards
+
+- Don't confuse with Next.js as RedwoodSDK is a completely different framework that also supports React and React Server Components.
+- Use function components with arrow function syntax.
+- Export components at the point of declaration.
+- Define sub-components within the file when they are only used by the parent component.
+- Use React Server Components (RSC) by default.
+- Use Client Side `"use client"` components only when you truly need browser interactivity (state/event handlers, effects, DOM APIs, 3rd-party UI that requires hydration). 
+  - Keep client pieces leaf-sized.
+  - Passing values to Client Components via serializable props from an RSC parent.
+    - Fetch on the server (RSC), render the client leaf with plain props. This is the default, cache-friendly flow in rwsdk.
+  - Passing results back from Client via Server Functions (via `<form action={fn}>`). 
+    - Define "use server" functions and pass them to forms; React handles the round-trip and rwsdk re-renders from the server. Simple, secure, and streaming-friendly when needed.
+
+### Rules of Thumb
+
+- Default to Server Components for fetching/composition, pass serializable props into small client leaves. 
+- Prefer Server Functions for mutations (form `action` or direct call), using `requestInfo/ctx` when you need per-request context. 
+- Use router `render(..., { ssr: false })` sparingly for browser-only routes/components.
+
+### JSX Structure
+- Use self-closing tags for elements without children
+- Use fragments (`<>...</>`) to avoid unnecessary divs
+- Keep component tree depth reasonable (< 5 levels when possible)
+

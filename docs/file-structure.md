@@ -1,0 +1,50 @@
+# RedwoodSDK Project File Structure
+
+```
+- .dev.vars - Development environment variables
+- .env - Environment variables
+- .env.example - Example environment variables file
+- package.json - Project dependencies and scripts
+- README.md - Project documentation
+- tsconfig.json - TypeScript configuration
+- vite.config.mts - Vite configuration
+- worker-configuration.d.ts - Worker configuration types
+- wrangler.jsonc - Wrangler configuration for Cloudflare Workers
+- migrations/ - Database migration files
+  - 0001_init.sql - Initial SQL migration
+  - kysely/ - TypeScript migrations for Kysely ORM
+     - 0001_init.ts - Initial Kysely ORM migration
+- scripts/ - Utility scripts for project maintenance
+  - migrate.ts - Database migration script
+  - zip.sh - Shell script for creating project archives
+- src/ - Main source code directory
+  - client.tsx - Client-side entry point
+  - db-compat.ts - Database compatibility layer
+  - db-kysely.ts - Kysely ORM database implementation
+  - db.ts - Main database module
+  - worker.tsx - Cloudflare Worker entry point
+  - app/ - Application components and pages
+     - Document.tsx - Main document component
+     - headers.ts - HTTP headers configuration
+     - pages/ - Application pages
+       - Home.tsx - Home page component
+       - user/ - User-related pages and functionality
+          - functions.ts - User page functions
+          - Login.tsx - Login page component
+          - routes.ts - User page routes
+     - shared/ - Shared application components
+        - links.ts - Shared link utilities
+  - models/ - Data models for the application
+    - credential.ts - Credential model
+    - user.ts - User model
+  - scripts/ - Additional scripts for the source code
+    - migrate.ts - Database migration script (source code version)
+    - seed.ts - Database seeding script
+  - session/ - Session management implementation
+     - durableObject.ts - Durable Object for session storage
+     - store.ts - Session store implementation
+- types/ - Type definition files
+   - database.ts - Database type definitions
+   - rw.d.ts - RedwoodSDK type definitions
+  - vite.d.ts - Vite type definitions
+```
