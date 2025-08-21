@@ -1,7 +1,7 @@
 {
   "name": "redwoodsdk-kysley-starter",
-  "version": "1.0.0",
-  "description": "Build fast, server-driven webapps on Cloudflare with SSR, RSC, and realtime. ",
+  "version": "1.0.1",
+  "description": "Kysely adaptation of the RedwoodSDK standard starter.",
   "main": "index.js",
   "type": "module",
   "author": "",

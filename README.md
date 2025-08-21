@@ -2,7 +2,7 @@
 
 A modern, full-stack web application starter template built with RedwoodSDK, featuring passkey authentication, Kysely ORM, and Cloudflare Workers deployment.
 
- This a a Kysely adaptation of the RedwoodSDK standard starter with minimal styling so it isn't aweful ugly. The css is minimal tailwind v4 classes in `/public/css/document.css`. It includes auto system light/dark mode theming.
+ This a Kysely adaptation of the RedwoodSDK standard starter with minimal styling so it isn't aweful ugly. The css is minimal tailwind v4 classes in `/public/css/document.css`. It includes auto system light/dark mode theming.
 
 ## Key Features
 
